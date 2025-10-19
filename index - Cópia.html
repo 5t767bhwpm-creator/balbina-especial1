@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Balbina Especial 💛</title>
+  <style>
+    /* === ESTILO GERAL === */
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #7b4a2b, #c49a6c);
+      background-size: 200% 200%;
+      animation: moverFundo 15s ease-in-out infinite;
+      color: #fff;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    @keyframes moverFundo {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* === FOTO === */
+    #foto {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      opacity: 0;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+      transition: opacity 1.5s ease-in-out, transform 5s ease-in-out;
+    }
+
+    #foto.fade {
+      transform: scale(1.03);
+      filter: brightness(1.08);
+    }
+
+    /* === TEXTO === */
+    h1 {
+      font-size: 1.6em;
+      margin-top: 20px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+      max-width: 90%;
+      line-height: 1.4;
+    }
+
+    #mensagem {
+      margin-top: 15px;
+      font-size: 1.05em;
+      max-width: 85%;
+      color: #fff9f0;
+    }
+
+    #palavra {
+      font-size: 1.3em;
+      margin-top: 20px;
+      color: #ffd8b1;
+      font-weight: bold;
+      transition: opacity 1s;
+      min-height: 1.5em;
+      animation: aparecer 1s ease forwards;
+    }
+
+    @keyframes aparecer {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === BOTÃO === */
+    button {
+      margin-top: 35px;
+      background-color: #25D366;
+      border: none;
+      color: white;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    button:hover {
+      background-color: #1da851;
+      transform: scale(1.05);
+    }
+
+    /* === RESPONSIVIDADE === */
+    @media (max-width: 600px) {
+      #foto { width: 200px; height: 200px; }
+      h1 { font-size: 1.2em; }
+      #mensagem { font-size: 0.95em; }
+      #palavra { font-size: 1.1em; }
+      button { padding: 10px 20px; font-size: 0.9em; }
+    }
+  </style>
+</head>
+<body>
+
+  <img id="foto" src="" alt="Foto de Balbina">
+  <h1>Balbina Almeida Henriques, você será sempre especial para mim.</h1>
+  <p id="mensagem">
+    Não importa as dificuldades nem os momentos ruins que venham — eu sempre estarei aqui, segurando a tua mão.
+  </p>
+  <div id="palavra"></div>
+
+  <button onclick="window.open('https://wa.me/244926850296','_blank')">
+    Enviar no WhatsApp 💚
+  </button>
+
+  <script>
+    // === GERAR LISTA DE IMAGENS ===
+    const totalFotos = 50; // 👉 muda conforme o número de imagens
+    const fotos = [];
+    for (let i = 1; i <= totalFotos; i++) {
+      fotos.push(`imagens/${i}.jpg`);
+    }
+
+    // === PRÉ-CARREGAR TODAS AS IMAGENS ===
+    fotos.forEach(src => {
+      const imgPreload = new Image();
+      imgPreload.src = src;
+    });
+
+    const img = document.getElementById("foto");
+    let fotoAtual = 0;
+
+    // Exibe a primeira imagem
+    img.src = fotos[0];
+    setTimeout(() => {
+      img.style.opacity = 1;
+      img.classList.add("fade");
+    }, 500);
+
+    // Troca de fotos
+    function trocarFoto() {
+      img.classList.remove("fade");
+      fotoAtual = (fotoAtual + 1) % fotos.length;
+      img.style.opacity = 0;
+      setTimeout(() => {
+        img.src = fotos[fotoAtual];
+        img.style.opacity = 1;
+        img.classList.add("fade");
+      }, 1000);
+    }
+
+    setInterval(trocarFoto, 10000);
+
+    // === FRASES AUTOMÁTICAS ===
+    const amor = [
+      "meu amor 💖", "minha luz 🌟", "meu abrigo ❤️",
+      "meu encanto 💫", "minha inspiração 💐",
+      "meu coração 💞", "minha razão de sorrir 😊"
+    ];
+
+    const biblicas = [
+      "O Senhor é meu pastor, nada me faltará. – Salmo 23:1 ✨",
+      "Tudo posso naquele que me fortalece. – Filipenses 4:13 🙏",
+      "O amor nunca falha. – 1 Coríntios 13:8 💖",
+      "O Senhor é a minha luz e a minha salvação. – Salmo 27:1 🌅",
+      "Com Deus tudo é possível. – Mateus 19:26 🌟"
+    ];
+
+    function gerarFrase() {
+      const data = new Date();
+      const hora = data.getHours();
+      const dia = data.getDay();
+      let frase = "";
+
+      if (dia === 0) {
+        frase = biblicas[Math.floor(Math.random() * biblicas.length)];
+      } else {
+        if (hora < 6) frase = "Dorme bem, " + amor[Math.floor(Math.random() * amor.length)];
+        else if (hora < 12) frase = "Bom dia, " + amor[Math.floor(Math.random() * amor.length)];
+        else if (hora < 18) frase = "Boa tarde, " + amor[Math.floor(Math.random() * amor.length)];
+        else frase = "Boa noite, " + amor[Math.floor(Math.random() * amor.length)];
+      }
+
+      const palavra = document.getElementById("palavra");
+      palavra.style.opacity = 0;
+      setTimeout(() => {
+        palavra.textContent = frase;
+        palavra.style.opacity = 1;
+      }, 500);
+    }
+
+    // Frase inicial e atualização
+    setTimeout(gerarFrase, 1000);
+    setInterval(gerarFrase, 15000);
+  </script>
+</body>
+</html>
